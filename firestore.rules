@@ -1,0 +1,58 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 사용자 인증 확인 헬퍼 함수
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // users 컬렉션: 사용자는 자신의 문서를 읽고 쓸 수 있음
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow write: if isOwner(userId);
+    }
+    
+    // profiles 컬렉션: 사용자는 자신의 프로필을 읽고 쓸 수 있음
+    match /profiles/{userId} {
+      allow read: if isAuthenticated();
+      allow write: if isOwner(userId);
+    }
+    
+    // surveys 컬렉션: 사용자는 자신의 설문 응답을 읽고 쓸 수 있음
+    match /surveys/{userId}/{document=**} {
+      allow read: if isAuthenticated();
+      allow write: if isOwner(userId);
+    }
+    
+    // mockProfiles 컬렉션: 인증된 사용자가 읽고 쓸 수 있음 (테스트용)
+    match /mockProfiles/{documentId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+    
+        // mockData 컬렉션: 인증된 사용자가 읽고 쓸 수 있음 (테스트용)
+        // manualTests: 테스트 계정이 직접 입력한 데이터
+        // generated: 미리 생성된 가상 데이터
+        match /mockData/{subCollection}/{sessionId}/{phase}/{documentId} {
+          allow read: if isAuthenticated();
+          allow write: if isAuthenticated();
+        }
+        
+        // mockProfiles 컬렉션: 인증된 사용자가 읽고 쓸 수 있음 (테스트용)
+        match /mockProfiles/{subCollection}/{documentId} {
+          allow read: if isAuthenticated();
+          allow write: if isAuthenticated();
+        }
+        
+        // mockProfiles 루트 컬렉션 (하위 호환성)
+        match /mockProfiles/{documentId} {
+          allow read: if isAuthenticated();
+          allow write: if isAuthenticated();
+        }
+  }
+}
+

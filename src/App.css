@@ -1,0 +1,363 @@
+/* 자연친화적인 앱 스타일 */
+
+/* 설문 응답 요약 토글 버튼 hover 효과 */
+button[style*="toggleButton"]:hover,
+.toggle-button:hover {
+  background: linear-gradient(135deg, #4b5563 0%, #6b7280 100%) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(107, 114, 128, 0.3) !important;
+}
+
+.app-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #fef3c7 100%);
+  background-attachment: fixed;
+}
+
+.app-header {
+  background: linear-gradient(135deg, var(--nature-green) 0%, var(--nature-sage) 100%);
+  color: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid var(--nature-green-light);
+}
+
+.app-header h1 {
+  color: white;
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.app-header button {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.app-header button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+main {
+  padding: 2rem;
+  max-width: 100%;
+}
+
+/* PC 접속 시 가로 폭 확대 */
+@media (min-width: 1024px) {
+  main {
+    padding: 2rem 3rem;
+    max-width: 1600px;
+  margin: 0 auto;
+  }
+}
+
+@media (min-width: 1440px) {
+  main {
+    padding: 2rem 4rem;
+    max-width: 1800px;
+  }
+}
+
+/* 카드 스타일 */
+.survey-card,
+.profile-card {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 8px 16px rgba(45, 134, 89, 0.1);
+  border: 2px solid var(--border-color);
+  margin-bottom: 2rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.survey-card:hover,
+.profile-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(45, 134, 89, 0.15);
+}
+
+/* Likert 질문 그리드 */
+.likert-group {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* 교사 대시보드 모바일 반응형 */
+.dashboard-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dashboard-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.dashboard-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.dashboard-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.dashboard-student-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+/* 모바일 반응형 스타일 */
+@media (max-width: 768px) {
+  /* 헤더 모바일 대응 */
+  .app-header {
+    flex-direction: column !important;
+    gap: 12px !important;
+    padding: 12px 16px !important;
+  }
+
+  .app-header > div {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* 메인 컨텐츠 패딩 조정 */
+  main {
+    padding: 12px !important;
+  }
+
+  /* 카드 패딩 조정 */
+  .survey-card,
+  .profile-card {
+    padding: 16px !important;
+    border-radius: 16px;
+  }
+
+  /* 제목 폰트 크기 조정 */
+  h2 {
+    font-size: 1.5rem !important;
+  }
+
+  /* Likert 질문 그리드 조정 */
+  .likert-group {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem;
+  }
+
+  /* 입력 필드 폰트 크기 조정 (모바일 줌 방지) */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+}
+
+  /* 교사 대시보드 모바일 반응형 */
+  .dashboard-container {
+    padding: 12px !important;
+  }
+
+  .dashboard-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+
+  .dashboard-header h1 {
+    font-size: 1.5rem !important;
+  }
+
+  .dashboard-stats-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .dashboard-chart-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .dashboard-menu-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .dashboard-student-list {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* 대시보드 카드 모바일 */
+  .dashboard-card {
+    padding: 16px !important;
+    border-radius: 16px !important;
+  }
+
+  .dashboard-menu-card {
+    padding: 24px !important;
+  }
+
+  /* 통계 값 폰트 크기 조정 */
+  .dashboard-stat-value {
+    font-size: 1.5rem !important;
+  }
+
+  /* 차트 카드 패딩 조정 */
+  .dashboard-chart-card {
+    padding: 16px !important;
+  }
+
+  /* 테이블 가로 스크롤 */
+  .dashboard-table-container {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dashboard-table {
+    min-width: 600px;
+}
+
+  .dashboard-table th,
+  .dashboard-table td {
+    padding: 8px !important;
+    font-size: 0.9rem !important;
+  }
+
+  /* 차트 높이 조정 */
+  .dashboard-chart-card > div {
+    height: 250px !important;
+  }
+
+  /* 인사이트 패널 패딩 조정 */
+  .dashboard-insights-panel {
+    padding: 16px !important;
+  }
+
+  .dashboard-insights-panel h3 {
+    font-size: 1.25rem !important;
+  }
+
+  /* 버튼 hover 효과 */
+  .dashboard-header button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(107, 114, 128, 0.3) !important;
+  }
+
+  .view-button:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 12px rgba(45, 134, 89, 0.3) !important;
+  }
+
+  .download-button:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 12px rgba(59, 130, 246, 0.3) !important;
+  }
+
+  .dashboard-menu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(45, 134, 89, 0.2) !important;
+  }
+
+  .dashboard-student-list > div:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(45, 134, 89, 0.15) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* 작은 모바일 화면 추가 조정 */
+  h2 {
+    font-size: 1.25rem !important;
+  }
+
+  .survey-card,
+  .profile-card {
+    padding: 12px !important;
+    border-radius: 12px;
+  }
+
+  .dashboard-container {
+    padding: 8px !important;
+  }
+
+  .dashboard-header h1 {
+    font-size: 1.25rem !important;
+  }
+
+  .dashboard-menu-card {
+    padding: 20px !important;
+  }
+
+  .dashboard-stat-value {
+    font-size: 1.25rem !important;
+  }
+}
+
+/* 로딩 스피너 애니메이션 */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 자연친화적인 버튼 스타일 */
+.btn-primary {
+  background: linear-gradient(135deg, var(--nature-green) 0%, var(--nature-sage) 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(45, 134, 89, 0.2);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(45, 134, 89, 0.3);
+}
+
+.btn-secondary {
+  background: var(--nature-cream);
+  color: var(--nature-green);
+  border: 2px solid var(--nature-green);
+  border-radius: 12px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--nature-green-bg);
+  transform: translateY(-2px);
+}
